@@ -1,0 +1,409 @@
+@charset "utf-8";
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #0d1117;
+  color: #c9d1d9;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---- BARRA LATERAL ---- */
+.sidebar {
+  width: 240px;
+  background: #161b22;
+  padding: 25px 20px;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+  border-right: 1px solid #30363d;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar h2 {
+  text-align: center;
+  color: #58a6ff;
+  font-size: 18px;
+  margin-bottom: 25px;
+  font-weight: 700;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #30363d;
+  letter-spacing: 0.5px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  margin-bottom: 10px;
+}
+
+.sidebar ul li.separator {
+  height: 1px;
+  background: #30363d;
+  margin: 15px 0;
+  border: none;
+  padding: 0;
+}
+
+.sidebar ul li.separator::before {
+  display: none;
+}
+
+.inicio-link {
+  background: linear-gradient(135deg, #1c3a5e 0%, #0d2847 100%) !important;
+  color: #ffffff !important;
+  border-color: #58a6ff !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px rgba(88, 166, 255, 0.2) !important;
+  padding-left: 20px !important;
+}
+
+.inicio-link::before {
+  height: 80% !important;
+  background: #58a6ff !important;
+}
+
+.inicio-link:hover {
+  background: linear-gradient(135deg, #1c3a5e 0%, #0d2847 100%) !important;
+  color: #ffffff !important;
+  border-color: #58a6ff !important;
+}
+
+.sidebar ul li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #8b949e;
+  background: #21262d;
+  padding: 12px 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  border: 1px solid #30363d;
+  font-size: 14px;
+  position: relative;
+}
+
+.sidebar ul li a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 0;
+  background: #58a6ff;
+  border-radius: 0 2px 2px 0;
+  transition: height 0.3s ease;
+}
+
+.sidebar ul li a:hover {
+  background: #1c2128;
+  color: #ffffff;
+  border-color: #58a6ff;
+  transform: translateX(4px);
+  padding-left: 20px;
+}
+
+.sidebar ul li a:hover::before {
+  height: 60%;
+}
+
+.sidebar ul li a.active {
+  background: linear-gradient(135deg, #1c3a5e 0%, #0d2847 100%);
+  color: #ffffff;
+  border-color: #58a6ff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(88, 166, 255, 0.2);
+  padding-left: 20px;
+}
+
+.sidebar ul li a.active::before {
+  height: 80%;
+}
+
+/* ============================================
+   ESTILOS PARA CURSOS BLOQUEADOS/COMPRADOS
+   ============================================ */
+
+.sidebar ul li a.curso-comprado {
+  background: linear-gradient(135deg, #1c3a5e 0%, #0d2847 100%);
+  color: #ffffff;
+  border-color: #58a6ff;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sidebar ul li a.curso-comprado::before {
+  height: 80%;
+}
+
+.sidebar ul li a.curso-bloqueado {
+  background: #161b22 !important;
+  color: #6e7681 !important;
+  border-color: #30363d !important;
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+.sidebar ul li a.curso-bloqueado::before {
+  display: none !important;
+}
+
+.sidebar ul li a.curso-bloqueado::after {
+  content: '🔒';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  opacity: 0.5;
+}
+
+.sidebar ul li a.curso-bloqueado:hover {
+  background: #161b22 !important;
+  color: #6e7681 !important;
+  border-color: #30363d !important;
+  transform: none !important;
+  padding-left: 16px !important;
+}
+
+.sidebar ul li a.curso-comprado:hover {
+  background: linear-gradient(135deg, #1c4a6e 0%, #0d3867 100%);
+  color: #ffffff;
+  border-color: #79c0ff;
+  transform: translateX(4px);
+  padding-left: 20px;
+}
+
+/* ---- CONTENIDO PRINCIPAL ---- */
+.content {
+  flex: 1;
+  padding: 30px;
+  background: #0d1117;
+}
+
+/* ---- ENCABEZADO CON BUSCADOR ---- */
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid #30363d;
+  margin-bottom: 40px;
+  padding-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.header-title {
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.breadcrumb-link {
+  color: #58a6ff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.breadcrumb-link:hover {
+  background-color: rgba(88, 166, 255, 0.1);
+  color: #79c0ff;
+}
+
+.breadcrumb-separator {
+  color: #6e7681;
+}
+
+.breadcrumb-current {
+  color: #8b949e;
+  font-weight: 500;
+}
+
+.header-title h1 {
+  font-size: 32px;
+  color: #ffffff;
+  margin: 0 0 12px 0;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.header-title p {
+  color: #8b949e;
+  font-size: 16px;
+  margin-top: 0;
+  line-height: 1.6;
+  max-width: 700px;
+}
+
+
+/* ---- SECCIONES DE NIVELES ---- */
+.nivel {
+  margin-bottom: 50px;
+}
+
+.nivel h2 {
+  color: #58a6ff;
+  border-left: 4px solid #58a6ff;
+  padding-left: 15px;
+  margin-bottom: 25px;
+  font-weight: 700;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---- TARJETAS DE CURSOS ---- */
+.contenedor_cursos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.tarjeta_clase {
+  background: linear-gradient(135deg, #161b22 0%, #1c2128 100%);
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid #30363d;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.tarjeta_clase::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: #58a6ff;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s ease;
+}
+
+.tarjeta_clase:hover {
+  border-color: #58a6ff;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(88, 166, 255, 0.25);
+}
+
+.tarjeta_clase:hover::before {
+  transform: scaleY(1);
+}
+
+.tarjeta_clase h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.tarjeta_clase p {
+  color: #8b949e;
+  font-size: 14px;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.boton_entrar {
+  background: linear-gradient(135deg, #58a6ff 0%, #388bfd 100%);
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  width: 100%;
+  box-shadow: 0 2px 8px rgba(88, 166, 255, 0.2);
+}
+
+.boton_entrar:hover {
+  background: linear-gradient(135deg, #388bfd 0%, #1f6feb 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(88, 166, 255, 0.4);
+}
+
+/* ---- EXAMEN FINAL ---- */
+.examen-box {
+  background: linear-gradient(135deg, #1c2128 0%, #161b22 100%);
+  padding: 30px;
+  border-radius: 12px;
+  border: 2px solid #f59e0b;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.examen-box::before {
+  content: '🏆';
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 40px;
+  opacity: 0.1;
+}
+
+.examen-box p {
+  color: #c9d1d9;
+  font-size: 16px;
+  margin-bottom: 25px;
+  line-height: 1.7;
+  position: relative;
+  z-index: 1;
+}
+
+.examen-box p strong {
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+.exam-btn {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #0d1117;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+.exam-btn:hover {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+}

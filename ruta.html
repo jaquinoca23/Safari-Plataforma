@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Safari School</title>
+    <link rel="icon" type="image/png" href="Imagenes/logozafari.png">
+    <link rel="stylesheet" href="ruta.css" />
+  </head>
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <h2>Panel</h2>
+        <ul>
+          <li><a href="home.html" class="inicio-link">🏠 Inicio</a></li>
+          <li class="separator"></li>
+          <li><a href="ruta.html" class="active" id="sidebar-link-ciberseguridad" data-curso="ciberseguridad">Fundamentos de Ciberseguridad</a></li>
+          <li><a href="ruta-redes.html" id="sidebar-link-redes" data-curso="redes">Seguridad en Redes</a></li>
+          <li><a href="ruta-contrasenas.html" id="sidebar-link-contrasenas" data-curso="contrasenas">Gestión de Contraseñas y Accesos</a></li>
+          <li><a href="ruta-bd.html" id="sidebar-link-bd" data-curso="bd">Base de Datos</a></li>
+          <li><a href="ruta-ingenieria-web.html" id="sidebar-link-web" data-curso="web">Desarrollo Web</a></li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <header class="top-header">
+          <div class="header-title">
+            <div class="breadcrumb">
+              <a href="home.html" class="breadcrumb-link">🏠 Inicio</a>
+              <span class="breadcrumb-separator">/</span>
+              <span class="breadcrumb-current">Rutas</span>
+            </div>
+            <h1>🛡️ Ciberseguridad</h1>
+            <p>
+              Aprende a proteger redes, datos y sistemas en todos los niveles. Domina los fundamentos de la seguridad informática y conviértete en un experto en protección digital.
+            </p>
+          </div>
+        </header>
+
+        <section class="nivel">
+          <h2>Clases</h2>
+          <div class="contenedor_cursos">
+            <div class="tarjeta_clase">
+              <h3>Clase 1 - Introducción a la Ciberseguridad</h3>
+              <p>
+                Aprende los conceptos fundamentales de la ciberseguridad y cómo protegerte en el mundo digital.
+              </p>
+              <button class="boton_entrar" onclick="window.location.href='clase.html?id=1'">Ver clase</button>
+            </div>
+            <div class="tarjeta_clase">
+              <h3>Clase 2 - Componentes de una Computadora</h3>
+              <p>
+                Conoce los componentes principales de una computadora y cómo funcionan juntos.
+              </p>
+              <button class="boton_entrar" onclick="window.location.href='clase.html?id=2'">Ver clase</button>
+            </div>
+            <div class="tarjeta_clase">
+              <h3>Clase 3 - Navegación Segura en Internet</h3>
+              <p>
+                Descubre cómo navegar de forma segura por internet y proteger tu información personal.
+              </p>
+              <button class="boton_entrar" onclick="window.location.href='clase.html?id=3'">Ver clase</button>
+            </div>
+            <div class="tarjeta_clase">
+              <h3>Clase 4 - Herramientas Digitales de Protección</h3>
+              <p>
+                Aprende sobre las herramientas y software que te ayudan a mantener tu seguridad digital.
+              </p>
+              <button class="boton_entrar" onclick="window.location.href='clase.html?id=4'">Ver clase</button>
+            </div>
+            <div class="tarjeta_clase">
+              <h3>Clase 5 - Ética, Innovación y Futuro Tecnológico</h3>
+              <p>
+                Explora la importancia de la ética en la tecnología y las tendencias del futuro digital.
+              </p>
+              <button class="boton_entrar" onclick="window.location.href='clase.html?id=5'">Ver clase</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="nivel examen">
+          <h2>Examen Final de la Ruta</h2>
+          <div class="examen-box">
+            <p>
+              Demuestra todo lo que has aprendido en la ruta de
+              <strong>Ciberseguridad</strong> completando este examen final. Al
+              aprobarlo, obtendrás tu certificado oficial.
+            </p>
+            <button class="exam-btn" onclick="window.location.href='examen-ciberseguridad.html'">Iniciar Examen</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="ruta-sidebar.js"></script>
+  </body>
+</html>

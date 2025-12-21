@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Procesar Pago - Safari School</title>
+  <link rel="icon" type="image/png" href="Imagenes/logozafari.png">
+  <link rel="stylesheet" href="pago.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Procesar Pago de Matrícula / Cursos</h1>
+
+    <div class="total-pendiente">
+      <p><strong>Monto Total Pendiente:</strong> S/ <span id="totalPendiente">0.00</span></p>
+    </div>
+
+    <section class="section">
+      <h2>Selecciona el tipo de pago</h2>
+      <div class="options">
+        <label>
+          <input type="radio" name="pago" value="matricula" />
+          <span>Matrícula (S/150.00)</span>
+        </label>
+        <label>
+          <input type="radio" name="pago" value="curso" />
+          <span>Agregar Curso (S/50.00)</span>
+        </label>
+      </div>
+
+      <div id="seleccionCursos" class="hidden">
+        <h3>Selecciona los cursos que deseas comprar:</h3>
+        <div class="cursos-lista">
+          <label class="curso-checkbox">
+            <input type="checkbox" name="cursos" value="ciberseguridad" data-precio="50" />
+            <span class="checkbox-label">
+              <strong>🖥️ Fundamentos de Ciberseguridad</strong>
+              <span class="precio-curso">S/ 50.00</span>
+            </span>
+          </label>
+          <label class="curso-checkbox">
+            <input type="checkbox" name="cursos" value="redes" data-precio="50" />
+            <span class="checkbox-label">
+              <strong>🛡️ Seguridad en Redes</strong>
+              <span class="precio-curso">S/ 50.00</span>
+            </span>
+          </label>
+          <label class="curso-checkbox">
+            <input type="checkbox" name="cursos" value="contrasenas" data-precio="50" />
+            <span class="checkbox-label">
+              <strong>🔒 Gestión de Contraseñas y Accesos</strong>
+              <span class="precio-curso">S/ 50.00</span>
+            </span>
+          </label>
+          <label class="curso-checkbox">
+            <input type="checkbox" name="cursos" value="bd" data-precio="50" />
+            <span class="checkbox-label">
+              <strong>💾 Base de Datos</strong>
+              <span class="precio-curso">S/ 50.00</span>
+            </span>
+          </label>
+          <label class="curso-checkbox">
+            <input type="checkbox" name="cursos" value="web" data-precio="50" />
+            <span class="checkbox-label">
+              <strong>🌐 Desarrollo Web</strong>
+              <span class="precio-curso">S/ 50.00</span>
+            </span>
+          </label>
+        </div>
+        <button id="btnAgregarCursos" class="btn-agregar">Actualizar Total</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Método de Pago</h2>
+      <select id="metodoPago">
+        <option value="tarjeta">💳 Tarjeta de Crédito / Débito</option>
+        <option value="yape">💜 Yape</option>
+      </select>
+
+      <!-- TARJETA -->
+      <div id="pagoTarjeta" class="metodo">
+        <label>Nombre en la Tarjeta</label>
+        <input type="text" placeholder="Nombre completo" />
+
+        <label>Número de Tarjeta</label>
+        <input type="text" placeholder="XXXX XXXX XXXX XXXX" maxlength="19" />
+
+        <div class="fila">
+          <div>
+            <label>Vencimiento (MM/AA)</label>
+            <input type="text" placeholder="MM/AA" maxlength="5" />
+          </div>
+          <div>
+            <label>CVV</label>
+            <input type="text" placeholder="123" maxlength="3" />
+          </div>
+        </div>
+      </div>
+
+      <!-- YAPE -->
+      <div id="pagoYape" class="metodo hidden">
+        <p>Escanea este código QR con Yape:</p>
+        <img src="yape.jpg" alt="Yape QR" class="yape-img" />
+      </div>
+    </section>
+
+    <button class="pagar-btn">Procesar Pago</button>
+  </div>
+
+  <script src="pago.js"></script>
+</body>
+</html>

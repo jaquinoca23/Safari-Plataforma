@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safari School - Dashboard</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="Imagenes/logozafari.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap CSS -->
+  <link 
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+    rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="home.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="navbar navbar-expand-lg navbar-dark bg-primary px-4">
+    <a class="navbar-brand fw-bold d-flex align-items-center" href="home.html">
+      <img src="Imagenes/logozafari.png" alt="Safari School" class="logo-img">
+      <span class="navbar-brand-text d-none d-md-inline">Safari School</span>
+    </a>
+    
+    <!-- Menú de Navegación Central -->
+    <nav class="navbar-nav mx-auto d-none d-lg-flex flex-row gap-3">
+      <a class="nav-link-header" href="home.html">
+        <i class="fas fa-home"></i>
+        <span>Inicio</span>
+      </a>
+      <a class="nav-link-header" href="ruta.html">
+        <i class="fas fa-book"></i>
+        <span>Mis Cursos</span>
+      </a>
+      <a class="nav-link-header" href="#">
+        <i class="fas fa-certificate"></i>
+        <span>Certificados</span>
+      </a>
+      <a class="nav-link-header" href="ajustes.html">
+        <i class="fas fa-cog"></i>
+        <span>Ajustes</span>
+      </a>
+    </nav>
+    
+  </header>
+
+  <div class="container-fluid">
+    <div class="row">
+      <!-- NAVBAR LATERAL -->
+      <aside class="columna_mediana_3 columna_grande_2 barra_lateral_sidebar altura_completa padding_medio">
+        <nav class="navegacion_vertical contenedor_flex_columna">
+          <a href="#" class="enlace_navegacion enlace_activo texto_principal peso_fuente_semibold margen_inferior_pequeño">
+            🏠 Inicio
+          </a>
+          <a id="link-mis-cursos" href="ruta.html" class="enlace_navegacion margen_inferior_pequeño">
+            📚 Mis Cursos
+          </a>
+          <a href="#" class="enlace_navegacion margen_inferior_pequeño">
+            📝 Mis Certificados
+          </a>
+          <a href="ajustes.html" class="enlace_navegacion margen_inferior_medio">
+            ⚙️ Ajustes
+          </a>
+          <hr>
+          <button class="boton boton_exito ancho_completo margen_inferior_pequeño" onclick="window.location.href='pago.html'">
+            ➕ Agregar Curso
+          </button>
+          <button id="btn-bloquear-todos" class="boton boton_peligro ancho_completo" onclick="bloquearTodosCursos()" title="Bloquear todos los cursos" disabled>
+            🔒 Bloquear Todos los Cursos
+          </button>
+        </nav>
+      </aside>
+
+      <!-- CONTENIDO PRINCIPAL -->
+      <main class="columna_mediana_9 columna_grande_10 padding_grande">
+        <!-- Bienvenida -->
+        <section class="texto_centrado margen_inferior_grande">
+          <h1>¡Hola, Campeón! </h1>
+          <p class="texto_destacado">¡Prepárate para tu próxima aventura en Safari School!</p>
+        </section>
+
+        <!-- Cursos Disponibles -->
+        <section class="margen_inferior_extra">
+          <h2 class="margen_inferior_medio">📚 Cursos Disponibles</h2>
+          <div class="fila espacio_entre_elementos_grande">
+            <div class="columna_mediana_4">
+              <div class="tarjeta_curso sombra_pequeña curso_bloqueado" id="tarjeta_ciberseguridad">
+                <div class="cuerpo_tarjeta">
+                  <div class="overlay_bloqueado">
+                    <span class="icono_bloqueado">🔒</span>
+                    <span class="texto_bloqueado">Bloqueado</span>
+                  </div>
+                  <h5 class="titulo_tarjeta">🖥️ Fundamentos de Ciberseguridad</h5>
+                  <p class="texto_tarjeta texto_atenuado margen_inferior_medio">Aprende los fundamentos de la ciberseguridad y protección digital</p>
+                  <div class="contenedor_precio margen_inferior_medio" id="precio-ciberseguridad">
+                    <span class="etiqueta_precio">Precio:</span>
+                    <span class="valor_precio">S/ 50.00</span>
+                  </div>
+                  <button id="btn-curso-ciberseguridad" class="boton boton_exito ancho_completo" onclick="comprarCurso('ciberseguridad')">
+                    💰 Comprar Curso
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="columna_mediana_4">
+              <div class="tarjeta_curso sombra_pequeña curso_bloqueado" id="tarjeta_redes">
+                <div class="cuerpo_tarjeta">
+                  <div class="overlay_bloqueado">
+                    <span class="icono_bloqueado">🔒</span>
+                    <span class="texto_bloqueado">Bloqueado</span>
+                  </div>
+                  <h5 class="titulo_tarjeta">🛡️ Seguridad en Redes</h5>
+                  <p class="texto_tarjeta texto_atenuado margen_inferior_medio">Aprende a proteger y gestionar redes de forma segura</p>
+                  <div class="contenedor_precio margen_inferior_medio" id="precio-redes">
+                    <span class="etiqueta_precio">Precio:</span>
+                    <span class="valor_precio">S/ 50.00</span>
+                  </div>
+                  <button id="btn-curso-redes" class="boton boton_exito ancho_completo" onclick="comprarCurso('redes')">
+                    💰 Comprar Curso
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="columna_mediana_4">
+              <div class="tarjeta_curso sombra_pequeña curso_bloqueado" id="tarjeta_contrasenas">
+                <div class="cuerpo_tarjeta">
+                  <div class="overlay_bloqueado">
+                    <span class="icono_bloqueado">🔒</span>
+                    <span class="texto_bloqueado">Bloqueado</span>
+                  </div>
+                  <h5 class="titulo_tarjeta">🔒 Gestión de Contraseñas y Accesos</h5>
+                  <p class="texto_tarjeta texto_atenuado margen_inferior_medio">Aprende a crear y gestionar contraseñas seguras</p>
+                  <div class="contenedor_precio margen_inferior_medio" id="precio-contrasenas">
+                    <span class="etiqueta_precio">Precio:</span>
+                    <span class="valor_precio">S/ 50.00</span>
+                  </div>
+                  <button id="btn-curso-contrasenas" class="boton boton_exito ancho_completo" onclick="comprarCurso('contrasenas')">
+                    💰 Comprar Curso
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="columna_mediana_4">
+              <div class="tarjeta_curso sombra_pequeña curso_bloqueado" id="tarjeta_bd">
+                <div class="cuerpo_tarjeta">
+                  <div class="overlay_bloqueado">
+                    <span class="icono_bloqueado">🔒</span>
+                    <span class="texto_bloqueado">Bloqueado</span>
+                  </div>
+                  <h5 class="titulo_tarjeta">💾 Base de Datos</h5>
+                  <p class="texto_tarjeta texto_atenuado margen_inferior_medio">Aprende a diseñar y gestionar bases de datos eficientes</p>
+                  <div class="contenedor_precio margen_inferior_medio" id="precio-bd">
+                    <span class="etiqueta_precio">Precio:</span>
+                    <span class="valor_precio">S/ 50.00</span>
+                  </div>
+                  <button id="btn-curso-bd" class="boton boton_exito ancho_completo" onclick="comprarCurso('bd')">
+                    💰 Comprar Curso
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="columna_mediana_4">
+              <div class="tarjeta_curso sombra_pequeña curso_bloqueado" id="tarjeta_web">
+                <div class="cuerpo_tarjeta">
+                  <div class="overlay_bloqueado">
+                    <span class="icono_bloqueado">🔒</span>
+                    <span class="texto_bloqueado">Bloqueado</span>
+                  </div>
+                  <h5 class="titulo_tarjeta">🌐 Desarrollo Web</h5>
+                  <p class="texto_tarjeta texto_atenuado margen_inferior_medio">Aprende a desarrollar aplicaciones web modernas</p>
+                  <div class="contenedor_precio margen_inferior_medio" id="precio-web">
+                    <span class="etiqueta_precio">Precio:</span>
+                    <span class="valor_precio">S/ 50.00</span>
+                  </div>
+                  <button id="btn-curso-ingenieria-web" class="boton boton_exito ancho_completo" onclick="comprarCurso('web')">
+                    💰 Comprar Curso
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Misiones -->
+        <section class="margen_inferior_extra">
+          <h2 class="margen_inferior_medio">🧩 Misiones Diarias</h2>
+          <ul class="lista_grupo">
+            <li class="item_lista">✅ Completa tu curso de hoy</li>
+            <li class="item_lista">🔓 Resuelve un mini reto de lógica</li>
+            <li class="item_lista">🎁 Gana 10 puntos por completar 2 lecciones</li>
+            <li class="item_lista">📊 Completa un examen y obtén más del 80%</li>
+            <li class="item_lista">🔥 Mantén una racha de 3 días estudiando consecutivos</li>
+            <li class="item_lista">📖 Revisa 1 video tutorial de un tema nuevo</li>
+          </ul>
+        </section>
+
+        <!-- Logros -->
+        <section class="margen_inferior_extra">
+          <h2 class="margen_inferior_medio">🏅 Tus Logros</h2>
+          <div class="contenedor_flex envolver_flex espacio_gap_pequeño">
+            <span class="insignia fondo_advertencia texto_oscuro padding_medio">🥇 Maestro de Scratch</span>
+            <span class="insignia fondo_info texto_oscuro padding_medio">🧠 Lógico del día</span>
+            <span class="insignia fondo_exito padding_medio">🦁 Explorador Nivel 3</span>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="fondo_principal texto_blanco texto_centrado padding_vertical_medio margen_superior_grande">
+    <p class="margen_inferior_minimo">© 2025 Safari School - Todos los derechos reservados</p>
+    <div>
+      <a href="#" class="texto_blanco sin_decoracion margen_horizontal_pequeño">Términos</a>
+      <a href="#" class="texto_blanco sin_decoracion margen_horizontal_pequeño">Contacto</a>
+      <a href="#" class="texto_blanco sin_decoracion margen_horizontal_pequeño">Ayuda</a>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Lógica para comprar cursos y verificar cursos comprados -->
+  <script>
+    // Mapeo de IDs de cursos a sus URLs
+    const rutasCursos = {
+      'ciberseguridad': 'ruta.html',
+      'redes': 'ruta-redes.html',
+      'contrasenas': 'ruta-contrasenas.html',
+      'bd': 'ruta-bd.html',
+      'web': 'ruta-ingenieria-web.html'
+    };
+
+    // Función para comprar un curso
+    function comprarCurso(cursoId) {
+      // Guardar el curso seleccionado en localStorage para recuperarlo en la página de pago
+      localStorage.setItem('cursoSeleccionado', cursoId);
+      // Redirigir a la página de pago
+      window.location.href = 'pago.html';
+    }
+
+    // Función para acceder a un curso comprado
+    function accederCurso(cursoId) {
+      const ruta = rutasCursos[cursoId];
+      if (ruta) {
+        window.location.href = ruta;
+      }
+    }
+
+    // Función para verificar cursos comprados y actualizar la UI
+    function verificarCursosComprados() {
+      // Obtener cursos comprados del localStorage
+      const cursosComprados = JSON.parse(localStorage.getItem('cursosComprados') || '[]');
+      
+      // Habilitar o deshabilitar el botón de bloquear todos
+      const btnBloquearTodos = document.getElementById('btn-bloquear-todos');
+      if (btnBloquearTodos) {
+        if (cursosComprados.length > 0) {
+          btnBloquearTodos.disabled = false;
+          btnBloquearTodos.style.opacity = '1';
+          btnBloquearTodos.style.cursor = 'pointer';
+        } else {
+          btnBloquearTodos.disabled = true;
+          btnBloquearTodos.style.opacity = '0.5';
+          btnBloquearTodos.style.cursor = 'not-allowed';
+        }
+      }
+      
+      // Habilitar o deshabilitar el enlace "Mis Cursos"
+      const linkMisCursos = document.getElementById('link-mis-cursos');
+      if (linkMisCursos) {
+        if (cursosComprados.length > 0) {
+          // Habilitar: puede hacer clic y navegar
+          linkMisCursos.style.pointerEvents = 'auto';
+          linkMisCursos.style.opacity = '1';
+          linkMisCursos.style.cursor = 'pointer';
+          linkMisCursos.style.color = '';
+          linkMisCursos.removeAttribute('onclick');
+        } else {
+          // Deshabilitar: no puede hacer clic
+          linkMisCursos.style.pointerEvents = 'none';
+          linkMisCursos.style.opacity = '0.5';
+          linkMisCursos.style.cursor = 'not-allowed';
+          linkMisCursos.style.color = '#6c757d';
+          linkMisCursos.setAttribute('onclick', 'event.preventDefault(); alert(\'⚠️ No tienes cursos comprados. Compra un curso primero para acceder a esta sección.\'); return false;');
+        }
+      }
+      
+      // Mapeo de IDs de botones a IDs de cursos
+      const botonesCursos = {
+        'btn-curso-ciberseguridad': 'ciberseguridad',
+        'btn-curso-redes': 'redes',
+        'btn-curso-contrasenas': 'contrasenas',
+        'btn-curso-bd': 'bd',
+        'btn-curso-ingenieria-web': 'web'
+      };
+
+      // Recorrer cada botón y verificar si el curso está comprado
+      Object.keys(botonesCursos).forEach(btnId => {
+        const cursoId = botonesCursos[btnId];
+        const estaComprado = cursosComprados.includes(cursoId);
+        const btn = document.getElementById(btnId);
+        const tarjeta = btn.closest('.tarjeta_curso');
+        
+        if (estaComprado) {
+          // Si está comprado, quitar bloqueo y cambiar botón
+          tarjeta.classList.remove('curso_bloqueado');
+          
+          // Remover overlay de bloqueado
+          const overlay = tarjeta.querySelector('.overlay_bloqueado');
+          if (overlay) {
+            overlay.remove();
+          }
+          
+          // Ocultar precio
+          const precio = document.getElementById(`precio-${cursoId}`);
+          if (precio) {
+            precio.style.display = 'none';
+          }
+          
+          // Cambiar botón a "Continuar"
+          btn.classList.remove('boton_exito');
+          btn.classList.add('boton_principal');
+          btn.textContent = '▶️ Continuar';
+          btn.setAttribute('onclick', `accederCurso('${cursoId}')`);
+          
+          // Agregar insignia de "Comprado"
+          const cuerpoTarjeta = tarjeta.querySelector('.cuerpo_tarjeta');
+          if (!cuerpoTarjeta.querySelector('.insignia_comprado')) {
+            const insignia = document.createElement('div');
+            insignia.className = 'insignia_comprado';
+            insignia.innerHTML = '<span class="texto_insignia">✅ Comprado</span>';
+            cuerpoTarjeta.insertBefore(insignia, cuerpoTarjeta.firstChild);
+          }
+        } else {
+          // Si no está comprado, asegurar que esté bloqueado
+          tarjeta.classList.add('curso_bloqueado');
+          
+          // Asegurar que exista el overlay
+          if (!tarjeta.querySelector('.overlay_bloqueado')) {
+            const cuerpoTarjeta = tarjeta.querySelector('.cuerpo_tarjeta');
+            const overlay = document.createElement('div');
+            overlay.className = 'overlay_bloqueado';
+            overlay.innerHTML = '<span class="icono_bloqueado">🔒</span><span class="texto_bloqueado">Bloqueado</span>';
+            cuerpoTarjeta.insertBefore(overlay, cuerpoTarjeta.firstChild);
+          }
+          
+          // Mostrar precio
+          const precio = document.getElementById(`precio-${cursoId}`);
+          if (precio) {
+            precio.style.display = 'flex';
+          }
+          
+          btn.classList.remove('boton_principal');
+          btn.classList.add('boton_exito');
+          btn.textContent = '💰 Comprar Curso';
+          btn.setAttribute('onclick', `comprarCurso('${cursoId}')`);
+          
+          // Remover insignia de comprado si existe
+          const insignia = tarjeta.querySelector('.insignia_comprado');
+          if (insignia) {
+            insignia.remove();
+          }
+        }
+      });
+    }
+
+    // Función para bloquear todos los cursos
+    function bloquearTodosCursos() {
+      // Verificar que haya cursos comprados
+      const cursosComprados = JSON.parse(localStorage.getItem('cursosComprados') || '[]');
+      
+      if (cursosComprados.length === 0) {
+        alert('⚠️ No tienes cursos comprados para bloquear.');
+        return;
+      }
+      
+      // Confirmar acción
+      if (confirm('¿Estás seguro de que deseas bloquear todos los cursos? Esto eliminará tus cursos comprados.')) {
+        // Limpiar cursos comprados del localStorage
+        localStorage.removeItem('cursosComprados');
+        
+        // Actualizar la UI
+        verificarCursosComprados();
+        
+        // Mostrar mensaje de confirmación
+        alert('✅ Todos los cursos han sido bloqueados. Debes comprarlos nuevamente para acceder.');
+      }
+    }
+
+    // Ejecutar cuando la página cargue
+    document.addEventListener('DOMContentLoaded', function() {
+      verificarCursosComprados();
+    });
+
+  </script>
+</body>
+</html>

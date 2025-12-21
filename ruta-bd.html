@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Safari School - Base de Datos</title>
+    <link rel="icon" type="image/png" href="Imagenes/logozafari.png">
+    <link rel="stylesheet" href="ruta.css" />
+  </head>
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <h2>Panel</h2>
+        <ul>
+          <li><a href="home.html">Inicio</a></li>
+          <li><a href="ruta.html" id="sidebar-link-ciberseguridad" data-curso="ciberseguridad">Fundamentos de Ciberseguridad</a></li>
+          <li><a href="ruta-redes.html" id="sidebar-link-redes" data-curso="redes">Seguridad en Redes</a></li>
+          <li><a href="ruta-contrasenas.html" id="sidebar-link-contrasenas" data-curso="contrasenas">Gestión de Contraseñas y Accesos</a></li>
+          <li><a href="ruta-bd.html" class="active" id="sidebar-link-bd" data-curso="bd">Base de Datos</a></li>
+          <li><a href="ruta-ingenieria-web.html" id="sidebar-link-web" data-curso="web">Desarrollo Web</a></li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <header class="top-header">
+          <div class="header-title">
+            <h1>Base de Datos</h1>
+            <p>
+              Aprende a diseñar, crear y gestionar bases de datos eficientes y seguras para aplicaciones modernas.
+            </p>
+          </div>
+        </header>
+
+        <section class="nivel">
+          <h2>Clases</h2>
+          <div class="contenedor_cursos">
+            <div class="tarjeta_clase">
+              <h3>Clase 1 - Introducción a las Bases de Datos</h3>
+              <p>
+                Comprende los conceptos fundamentales de las bases de datos, su importancia y los diferentes tipos existentes.
+              </p>
+              <button class="boton_entrar" onclick="window.location.href='clase.html?id=16'">Ver clase</button>
+            </div>
+            <div class="tarjeta_clase">
+              <h3>Clase 2 - Modelado de Datos y Diseño</h3>
+              <p>
+                Aprende a diseñar esquemas de bases de datos eficientes usando diagramas entidad-relación y normalización.
+              </p>
+              <button class="boton_entrar" onclick="window.location.href='clase.html?id=17'">Ver clase</button>
+            </div>
+            <div class="tarjeta_clase">
+              <h3>Clase 3 - SQL Básico y Consultas</h3>
+              <p>
+                Domina los fundamentos del lenguaje SQL para crear, consultar y manipular datos en bases de datos relacionales.
+              </p>
+              <button class="boton_entrar" onclick="window.location.href='clase.html?id=18'">Ver clase</button>
+            </div>
+            <div class="tarjeta_clase">
+              <h3>Clase 4 - Operaciones Avanzadas en SQL</h3>
+              <p>
+                Explora funciones avanzadas de SQL como joins, subconsultas, vistas y procedimientos almacenados.
+              </p>
+              <button class="boton_entrar" onclick="window.location.href='clase.html?id=19'">Ver clase</button>
+            </div>
+            <div class="tarjeta_clase">
+              <h3>Clase 5 - Seguridad y Optimización de Bases de Datos</h3>
+              <p>
+                Aprende a proteger tus bases de datos y optimizar su rendimiento mediante índices, backups y buenas prácticas.
+              </p>
+              <button class="boton_entrar" onclick="window.location.href='clase.html?id=20'">Ver clase</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="nivel examen">
+          <h2>Examen Final de la Ruta</h2>
+          <div class="examen-box">
+            <p>
+              Demuestra todo lo que has aprendido en la ruta de
+              <strong>Base de Datos</strong> completando este examen final. Al
+              aprobarlo, obtendrás tu certificado oficial.
+            </p>
+            <button class="exam-btn" onclick="window.location.href='examen-bd.html'">Iniciar Examen</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="ruta-sidebar.js"></script>
+  </body>
+</html>
+

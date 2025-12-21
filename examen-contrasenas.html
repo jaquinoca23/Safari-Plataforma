@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Final - Gestión de Contraseñas y Accesos</title>
+    <link rel="icon" type="image/png" href="Imagenes/logozafari.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="index_examen.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container my-5">
+        <header class="text-center mb-5">
+            <h1 class="display-4 text-primary">🔐 Examen Final de Gestión de Contraseñas y Accesos</h1>
+            <p class="lead">Responde las siguientes 10 preguntas. Cada pregunta vale 2 puntos (Total: 20 puntos). ¡Mucha suerte!</p>
+            <hr>
+        </header>
+        
+        <div id="results"></div>
+
+        <form id="quizForm">
+            <!-- Campo para el nombre del estudiante -->
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <label for="nombreEstudiante" class="form-label fw-bold">👤 Nombre completo para el certificado:</label>
+                    <input type="text" class="form-control" id="nombreEstudiante" placeholder="Ingresa tu nombre completo" required>
+                    <small class="form-text text-muted">Este nombre aparecerá en tu certificado si apruebas el examen.</small>
+                </div>
+            </div>
+            <!-- Pregunta 1 -->
+            <div class="card mb-4 shadow-sm quiz-question">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">1. ¿Cuál es la **longitud mínima recomendada** para una contraseña segura?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question1" id="q1_optA" value="A" required>
+                        <label class="form-check-label" for="q1_optA">A. 4 caracteres</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question1" id="q1_optB" value="B">
+                        <label class="form-check-label" for="q1_optB">B. 12 caracteres o más</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question1" id="q1_optC" value="C">
+                        <label class="form-check-label" for="q1_optC">C. 6 caracteres</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="question1" id="q1_optD" value="D">
+                        <label class="form-check-label" for="q1_optD">D. 8 caracteres</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pregunta 2 -->
+            <div class="card mb-4 shadow-sm quiz-question">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">2. ¿Qué es la **autenticación de dos factores (2FA)** o autenticación en dos pasos?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question2" id="q2_optA" value="A" required>
+                        <label class="form-check-label" for="q2_optA">A. Usar dos contraseñas diferentes para la misma cuenta.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question2" id="q2_optB" value="B">
+                        <label class="form-check-label" for="q2_optB">B. Un método de seguridad que requiere dos formas de verificación: algo que sabes (contraseña) y algo que tienes (código SMS, app autenticadora, etc.).</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question2" id="q2_optC" value="C">
+                        <label class="form-check-label" for="q2_optC">C. Una contraseña que se cambia cada dos días.</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="question2" id="q2_optD" value="D">
+                        <label class="form-check-label" for="q2_optD">D. Un sistema que solo permite dos intentos de inicio de sesión.</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pregunta 3 -->
+            <div class="card mb-4 shadow-sm quiz-question">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">3. ¿Cuál es la **principal ventaja** de usar un gestor de contraseñas?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question3" id="q3_optA" value="A" required>
+                        <label class="form-check-label" for="q3_optA">A. Permite compartir todas tus contraseñas con otros usuarios.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question3" id="q3_optB" value="B">
+                        <label class="form-check-label" for="q3_optB">B. Genera y almacena contraseñas únicas y seguras para cada cuenta, cifradas y protegidas con una contraseña maestra.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question3" id="q3_optC" value="C">
+                        <label class="form-check-label" for="q3_optC">C. Elimina la necesidad de usar contraseñas.</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="question3" id="q3_optD" value="D">
+                        <label class="form-check-label" for="q3_optD">D. Almacena las contraseñas en texto plano para fácil acceso.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 4 -->
+            <div class="card mb-4 shadow-sm quiz-question">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">4. ¿Por qué es **peligroso reutilizar la misma contraseña** en múltiples cuentas?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question4" id="q4_optA" value="A" required>
+                        <label class="form-check-label" for="q4_optA">A. Solo es peligroso si la contraseña es corta.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question4" id="q4_optB" value="B">
+                        <label class="form-check-label" for="q4_optB">B. Si una cuenta es comprometida, todas las demás cuentas con la misma contraseña quedan vulnerables.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question4" id="q4_optC" value="C">
+                        <label class="form-check-label" for="q4_optC">C. No hay ningún peligro, es una práctica común.</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="question4" id="q4_optD" value="D">
+                        <label class="form-check-label" for="q4_optD">D. Solo afecta a cuentas de correo electrónico.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 5 -->
+            <div class="card mb-4 shadow-sm quiz-question">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">5. ¿Qué es un **ataque de fuerza bruta** en relación a contraseñas?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question5" id="q5_optA" value="A" required>
+                        <label class="form-check-label" for="q5_optA">A. Un ataque físico donde se fuerza una cerradura.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question5" id="q5_optB" value="B">
+                        <label class="form-check-label" for="q5_optB">B. Un método donde un atacante prueba sistemáticamente múltiples combinaciones de contraseñas hasta encontrar la correcta.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question5" id="q5_optC" value="C">
+                        <label class="form-check-label" for="q5_optC">C. Un tipo de malware que roba contraseñas.</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="question5" id="q5_optD" value="D">
+                        <label class="form-check-label" for="q5_optD">D. Un método seguro para recuperar contraseñas olvidadas.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 6 -->
+            <div class="card mb-4 shadow-sm quiz-question">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">6. ¿Cuál es una **característica de una contraseña fuerte**?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question6" id="q6_optA" value="A" required>
+                        <label class="form-check-label" for="q6_optA">A. Contiene solo números.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question6" id="q6_optB" value="B">
+                        <label class="form-check-label" for="q6_optB">B. Combina letras mayúsculas, minúsculas, números y símbolos, y tiene al menos 12 caracteres.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question6" id="q6_optC" value="C">
+                        <label class="form-check-label" for="q6_optC">C. Es fácil de recordar como tu nombre o fecha de nacimiento.</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="question6" id="q6_optD" value="D">
+                        <label class="form-check-label" for="q6_optD">D. Es la misma palabra escrita varias veces.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 7 -->
+            <div class="card mb-4 shadow-sm quiz-question">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">7. ¿Qué es un **hash de contraseña** y por qué es importante?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question7" id="q7_optA" value="A" required>
+                        <label class="form-check-label" for="q7_optA">A. Una contraseña que se escribe con símbolos (#) en lugar de letras.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question7" id="q7_optB" value="B">
+                        <label class="form-check-label" for="q7_optB">B. Una versión cifrada unidireccional de la contraseña que permite verificar la contraseña sin almacenarla en texto plano.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question7" id="q7_optC" value="C">
+                        <label class="form-check-label" for="q7_optC">C. Una lista de todas las contraseñas posibles.</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="question7" id="q7_optD" value="D">
+                        <label class="form-check-label" for="q7_optD">D. Un método para compartir contraseñas entre usuarios.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 8 -->
+            <div class="card mb-4 shadow-sm quiz-question">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">8. ¿Cuál es la **mejor práctica** para proteger el acceso a dispositivos personales?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question8" id="q8_optA" value="A" required>
+                        <label class="form-check-label" for="q8_optA">A. Desactivar todos los métodos de bloqueo para facilitar el acceso.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question8" id="q8_optB" value="B">
+                        <label class="form-check-label" for="q8_optB">B. Usar bloqueo de pantalla con PIN, contraseña o biometría, y mantener el dispositivo actualizado.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question8" id="q8_optC" value="C">
+                        <label class="form-check-label" for="q8_optC">C. Usar siempre el mismo PIN simple como "1234" o "0000".</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="question8" id="q8_optD" value="D">
+                        <label class="form-check-label" for="q8_optD">D. No usar ningún método de seguridad para ahorrar batería.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 9 -->
+            <div class="card mb-4 shadow-sm quiz-question">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">9. ¿Qué es una **contraseña maestra** en el contexto de gestores de contraseñas?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question9" id="q9_optA" value="A" required>
+                        <label class="form-check-label" for="q9_optA">A. Una contraseña que se comparte con todos los usuarios del gestor.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question9" id="q9_optB" value="B">
+                        <label class="form-check-label" for="q9_optB">B. Una contraseña única y segura que desbloquea el gestor de contraseñas y da acceso a todas las contraseñas almacenadas.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question9" id="q9_optC" value="C">
+                        <label class="form-check-label" for="q9_optC">C. Una contraseña que nunca necesita cambiarse.</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="question9" id="q9_optD" value="D">
+                        <label class="form-check-label" for="q9_optD">D. Una contraseña que se genera automáticamente y no se puede personalizar.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 10 -->
+            <div class="card mb-4 shadow-sm quiz-question">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">10. ¿Cuál es el **riesgo principal** de usar preguntas de seguridad comunes (como "¿Cuál es el nombre de tu mascota?")?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question10" id="q10_optA" value="A" required>
+                        <label class="form-check-label" for="q10_optA">A. No hay ningún riesgo, es completamente seguro.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question10" id="q10_optB" value="B">
+                        <label class="form-check-label" for="q10_optB">B. Las respuestas pueden ser fácilmente descubiertas a través de redes sociales o ingeniería social.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question10" id="q10_optC" value="C">
+                        <label class="form-check-label" for="q10_optC">C. Solo es riesgoso si tienes muchas mascotas.</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="question10" id="q10_optD" value="D">
+                        <label class="form-check-label" for="q10_optD">D. El único riesgo es olvidar la respuesta.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="d-grid gap-2 my-5">
+                <button type="submit" class="btn btn-success btn-lg">Enviar Examen</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="certificado.js"></script>
+    <script src="quiz-contrasenas.js"></script>
+</body>
+</html>
+

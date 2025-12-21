@@ -1,0 +1,94 @@
+/* Fondo con imagen */
+body {
+  background-image: url("https://us.123rf.com/450wm/oksix/oksix1801/oksix180100339/94158379-ni%C3%B1os-que-toman-un-examen.jpg?ver=6");
+  background-size: cover;         
+  background-position: center;    
+  background-repeat: no-repeat;    
+  font-family: "Poppins", sans-serif;
+  color: #fff;                     
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Capa semitransparente azul para mejorar legibilidad */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 20, 60, 0.6);
+  z-index: -1;
+}
+
+/* Tarjeta del examen: gris semitransparente */
+.exam-card {
+  max-width: 650px;
+  border-radius: 20px;
+  background-color: rgba(50, 50, 50, 0.45);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+  color: #fff;
+  position: relative;
+  z-index: 1;
+  padding: 28px;
+}
+
+/* Efecto al pasar el mouse (ligero brillo) */
+.exam-card:hover {
+  transform: scale(1.02);
+  transition: transform 0.3s ease;
+}
+
+/* Títulos principales */
+h1 {
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #ffffff; /* Blanco puro */
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* Subtítulos */
+h3, h4 {
+  font-weight: 600;
+  color: #ffffff; /* Blanco puro */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Lista de reglas */
+.list-group-item {
+  background: transparent;
+  border: none;
+  font-size: 1.1rem;
+  color: #e0e0e0;
+  line-height: 1.6;
+}
+
+/* Botón */
+.btn-primary {
+  font-size: 1.2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.12);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #0a58ca;
+  transform: translateY(-2px);
+}
+
+/* Alerta */
+.alert {
+  background-color: rgba(255, 255, 255, 0.08); 
+  color: #fff;
+  font-size: 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 10px 12px;
+}
+
+
+

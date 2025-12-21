@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safari School - Ajustes</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="Imagenes/logozafari.png">
+
+  <!-- Bootstrap CSS -->
+  <link 
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+    rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="home.css">
+  <style>
+    .ajustes-container {
+      background: linear-gradient(135deg, #161b22 0%, #21262d 100%);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      border: 1px solid #30363d;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .ajustes-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #58a6ff, #10b981, #f59e0b);
+      border-radius: 16px 16px 0 0;
+    }
+    
+    .ajustes-title {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .ajustes-title-icon {
+      font-size: 2rem;
+      background: linear-gradient(135deg, #58a6ff, #79c0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .ajustes-subtitle {
+      color: #8b949e;
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .ajustes-option {
+      display: flex;
+      align-items: center;
+      padding: 1.75rem;
+      background: linear-gradient(135deg, rgba(88, 166, 255, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+      border: 2px solid rgba(88, 166, 255, 0.2);
+      border-radius: 12px;
+      margin-bottom: 1.25rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .ajustes-option::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(88, 166, 255, 0.1), transparent);
+      transition: left 0.5s;
+    }
+    
+    .ajustes-option:hover::before {
+      left: 100%;
+    }
+    
+    .ajustes-option:hover {
+      border-color: #58a6ff;
+      background: linear-gradient(135deg, rgba(88, 166, 255, 0.2) 0%, rgba(16, 185, 129, 0.1) 100%);
+      transform: translateX(8px) translateY(-2px);
+      box-shadow: 0 8px 24px rgba(88, 166, 255, 0.3);
+      text-decoration: none;
+      color: inherit;
+    }
+    
+    .ajustes-option-icon {
+      font-size: 2rem;
+      margin-right: 1.25rem;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #58a6ff, #79c0ff);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(88, 166, 255, 0.3);
+    }
+    
+    .ajustes-option-text {
+      flex: 1;
+    }
+    
+    .ajustes-option-title {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+      font-size: 1.15rem;
+    }
+    
+    .ajustes-option-description {
+      font-size: 0.95rem;
+      color: #8b949e;
+    }
+    
+    .ajustes-arrow {
+      color: #58a6ff;
+      font-size: 1.5rem;
+      transition: transform 0.3s ease;
+      margin-left: 1rem;
+    }
+    
+    .ajustes-option:hover .ajustes-arrow {
+      transform: translateX(5px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="navbar navbar-expand-lg navbar-dark bg-primary px-4">
+    <a class="navbar-brand fw-bold d-flex align-items-center" href="home.html">
+      <img src="Imagenes/logozafari.png" alt="Safari School" class="logo-img">
+    </a>
+    <div class="d-flex align-items-center ms-auto">
+      <span class="me-3 fs-5"></span>
+      <div class="fs-4" title="Mi perfil"></div>
+    </div>
+  </header>
+
+  <div class="container-fluid">
+    <div class="row">
+      <!-- NAVBAR LATERAL -->
+      <aside class="col-md-3 col-lg-2 sidebar-custom vh-100 p-3">
+        <nav class="nav flex-column">
+          <a href="home.html" class="nav-link mb-2">
+            🏠 Inicio
+          </a>
+          <a id="link-mis-cursos" href="ruta.html" class="nav-link mb-2">
+            📚 Mis Cursos
+          </a>
+          <a href="#" class="nav-link mb-2">
+            📝 Mis Certificados
+          </a>
+          <a href="ajustes.html" class="nav-link active text-primary fw-semibold mb-3">
+            ⚙️ Ajustes
+          </a>
+          <hr>
+          <button class="btn btn-success w-100 mb-2" onclick="window.location.href='pago.html'">
+            ➕ Agregar Curso
+          </button>
+          <button id="btn-bloquear-todos" class="btn btn-danger w-100" onclick="bloquearTodosCursos()" title="Bloquear todos los cursos" disabled>
+            🔒 Bloquear Todos los Cursos
+          </button>
+        </nav>
+      </aside>
+
+      <!-- CONTENIDO PRINCIPAL -->
+      <main class="col-md-9 col-lg-10 p-4">
+        <div class="ajustes-container">
+          <h1 class="ajustes-title">
+            <span class="ajustes-title-icon">⚙️</span>
+            Ajustes
+          </h1>
+          <p class="ajustes-subtitle">Gestiona tu cuenta y preferencias de Safari School</p>
+          
+          <a href="login.html" class="ajustes-option">
+            <div class="ajustes-option-icon">🔐</div>
+            <div class="ajustes-option-text">
+              <div class="ajustes-option-title">Iniciar Sesión</div>
+              <div class="ajustes-option-description">Accede a tu cuenta de Safari School</div>
+            </div>
+            <div class="ajustes-arrow">→</div>
+          </a>
+          
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-primary text-white text-center py-3 mt-5">
+    <p class="mb-1">© 2025 Safari School - Todos los derechos reservados</p>
+    <div>
+      <a href="#" class="text-white text-decoration-none mx-2">Términos</a>
+      <a href="#" class="text-white text-decoration-none mx-2">Contacto</a>
+      <a href="#" class="text-white text-decoration-none mx-2">Ayuda</a>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Script para verificar cursos comprados y habilitar/deshabilitar elementos -->
+  <script>
+    // Función para verificar cursos comprados y actualizar la UI
+    function verificarCursosComprados() {
+      // Obtener cursos comprados del localStorage
+      const cursosComprados = JSON.parse(localStorage.getItem('cursosComprados') || '[]');
+      
+      // Habilitar o deshabilitar el botón de bloquear todos
+      const btnBloquearTodos = document.getElementById('btn-bloquear-todos');
+      if (btnBloquearTodos) {
+        if (cursosComprados.length > 0) {
+          btnBloquearTodos.disabled = false;
+          btnBloquearTodos.style.opacity = '1';
+          btnBloquearTodos.style.cursor = 'pointer';
+        } else {
+          btnBloquearTodos.disabled = true;
+          btnBloquearTodos.style.opacity = '0.5';
+          btnBloquearTodos.style.cursor = 'not-allowed';
+        }
+      }
+      
+      // Habilitar o deshabilitar el enlace "Mis Cursos"
+      const linkMisCursos = document.getElementById('link-mis-cursos');
+      if (linkMisCursos) {
+        if (cursosComprados.length > 0) {
+          // Habilitar: puede hacer clic y navegar
+          linkMisCursos.style.pointerEvents = 'auto';
+          linkMisCursos.style.opacity = '1';
+          linkMisCursos.style.cursor = 'pointer';
+          linkMisCursos.style.color = '';
+          linkMisCursos.removeAttribute('onclick');
+        } else {
+          // Deshabilitar: no puede hacer clic
+          linkMisCursos.style.pointerEvents = 'none';
+          linkMisCursos.style.opacity = '0.5';
+          linkMisCursos.style.cursor = 'not-allowed';
+          linkMisCursos.style.color = '#6c757d';
+          linkMisCursos.setAttribute('onclick', 'event.preventDefault(); alert(\ No tienes cursos comprados. Compra un curso primero para acceder a esta sección.\'); return false;');
+        }
+      }
+    }
+
+    // Función para bloquear todos los cursos
+    function bloquearTodosCursos() {
+      // Verificar que haya cursos comprados
+      const cursosComprados = JSON.parse(localStorage.getItem('cursosComprados') || '[]');
+      
+      if (cursosComprados.length === 0) {
+        alert(' No tienes cursos comprados para bloquear.');
+        return;
+      }
+      
+      // Confirmar acción
+      if (confirm('¿Estás seguro de que deseas bloquear todos los cursos? Esto eliminará tus cursos comprados.')) {
+        // Limpiar cursos comprados del localStorage
+        localStorage.removeItem('cursosComprados');
+        
+        // Actualizar la UI
+        verificarCursosComprados();
+        
+        // Mostrar mensaje de confirmación
+        alert('✅ Todos los cursos han sido bloqueados. Debes comprarlos nuevamente para acceder.');
+      }
+    }
+
+    // Ejecutar cuando la página cargue
+    document.addEventListener('DOMContentLoaded', function() {
+      verificarCursosComprados();
+    });
+  </script>
+</body>
+</html>
+

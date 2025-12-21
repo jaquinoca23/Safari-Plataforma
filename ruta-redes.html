@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Safari School - Seguridad en Redes</title>
+    <link rel="icon" type="image/png" href="Imagenes/logozafari.png">
+    <link rel="stylesheet" href="ruta.css" />
+  </head>
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <h2>Panel</h2>
+        <ul>
+          <li><a href="home.html">Inicio</a></li>
+          <li><a href="ruta.html" id="sidebar-link-ciberseguridad" data-curso="ciberseguridad">Fundamentos de Ciberseguridad</a></li>
+          <li><a href="ruta-redes.html" class="active" id="sidebar-link-redes" data-curso="redes">Seguridad en Redes</a></li>
+          <li><a href="ruta-contrasenas.html" id="sidebar-link-contrasenas" data-curso="contrasenas">Gestión de Contraseñas y Accesos</a></li>
+          <li><a href="ruta-bd.html" id="sidebar-link-bd" data-curso="bd">Base de Datos</a></li>
+          <li><a href="ruta-ingenieria-web.html" id="sidebar-link-web" data-curso="web">Desarrollo Web</a></li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <header class="top-header">
+          <div class="header-title">
+            <h1>Seguridad en Redes</h1>
+            <p>
+              Aprende a proteger y gestionar redes de forma segura, identificando amenazas y aplicando las mejores prácticas.
+            </p>
+          </div>
+        </header>
+
+        <section class="nivel">
+          <h2>Clases</h2>
+          <div class="contenedor_cursos">
+            <div class="tarjeta_clase">
+              <h3>Clase 1 - Introducción a la Seguridad en Redes</h3>
+              <p>
+                Comprende los conceptos fundamentales de la seguridad en redes y la importancia de proteger las conexiones.
+              </p>
+              <button class="boton_entrar" onclick="window.location.href='clase.html?id=6'">Ver clase</button>
+            </div>
+            <div class="tarjeta_clase">
+              <h3>Clase 2 - Amenazas Comunes en una Red</h3>
+              <p>
+                Identifica los principales tipos de amenazas que pueden afectar una red y cómo reconocerlas.
+              </p>
+              <button class="boton_entrar" onclick="window.location.href='clase.html?id=7'">Ver clase</button>
+            </div>
+            <div class="tarjeta_clase">
+              <h3>Clase 3 - Buenas Prácticas de Seguridad en Redes</h3>
+              <p>
+                Aprende las mejores prácticas y protocolos para mantener tus redes seguras y protegidas.
+              </p>
+              <button class="boton_entrar" onclick="window.location.href='clase.html?id=8'">Ver clase</button>
+            </div>
+            <div class="tarjeta_clase">
+              <h3>Clase 4 - Seguridad en Dispositivos</h3>
+              <p>
+                Descubre cómo proteger los dispositivos conectados a tu red y mantenerlos seguros.
+              </p>
+              <button class="boton_entrar" onclick="window.location.href='clase.html?id=9'">Ver clase</button>
+            </div>
+            <div class="tarjeta_clase">
+              <h3>Clase 5 - Protección en Redes Wi‑Fi</h3>
+              <p>
+                Aprende a configurar y proteger redes inalámbricas para mantener tu conexión segura.
+              </p>
+              <button class="boton_entrar" onclick="window.location.href='clase.html?id=10'">Ver clase</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="nivel examen">
+          <h2>Examen Final de la Ruta</h2>
+          <div class="examen-box">
+            <p>
+              Demuestra todo lo que has aprendido en la ruta de
+              <strong>Seguridad en Redes</strong> completando este examen final. Al
+              aprobarlo, obtendrás tu certificado oficial.
+            </p>
+            <button class="exam-btn" onclick="window.location.href='examen-redes.html'">Iniciar Examen</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="ruta-sidebar.js"></script>
+  </body>
+</html>
+

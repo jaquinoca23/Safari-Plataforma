@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cargando Clase... | Safari School</title>
+    <link rel="icon" type="image/png" href="Imagenes/logozafari.png">
+    <link href="clase1.css" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a2e0f1a57f.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="page-layout">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar-nav">
+            <div class="logo">
+                <img src="Imagenes/logozafari.png" alt="Safari School" class="logo-img">
+            </div>
+            <nav>
+                <a href="home.html"><i class="fas fa-home"></i></a>
+                <a href="clases.html" class="active"><i class="fas fa-book"></i></a>
+                <a href="ruta.html"><i class="fas fa-route"></i></a>
+                <a href="logros.html"><i class="fas fa-graduation-cap"></i></a>
+                <a href="ajustes.html"><i class="fas fa-cogs"></i></a>
+            </nav>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content-area">
+            
+            <!-- HEADER -->
+            <header class="top-header">
+                <!-- Logo y Nombre -->
+                <div class="header-logo-section">
+                    <a href="home.html" class="logo-link">
+                        <img src="Imagenes/logozafari.png" alt="Safari School" class="header-logo-img">
+                        <span class="header-logo-text">Safari School</span>
+                    </a>
+                </div>
+                
+                <!-- Navegación Central -->
+                <nav class="header-nav-center">
+                    <a href="home.html" class="header-nav-link">
+                        <i class="fas fa-home"></i>
+                        <span>Inicio</span>
+                    </a>
+                    <a href="ruta.html" class="header-nav-link">
+                        <i class="fas fa-book"></i>
+                        <span>Mis Cursos</span>
+                    </a>
+                    <a href="#" class="header-nav-link">
+                        <i class="fas fa-certificate"></i>
+                        <span>Certificados</span>
+                    </a>
+                    <a href="ajustes.html" class="header-nav-link">
+                        <i class="fas fa-cog"></i>
+                        <span>Ajustes</span>
+                    </a>
+                </nav>
+            </header>
+
+            <!-- CONTENIDO DE LA CLASE -->
+            <div class="video-page-container">
+                
+                <div class="left-content-area">
+                    
+                    <!-- VIDEO -->
+                    <div class="video-panel active-player">
+                        <div class="video-header">
+                            <span class="lesson-title-top" id="lesson-title-top">Cargando...</span>
+                            <button class="share-btn">🔗 Compartir</button>
+                        </div>
+                        
+                        <div class="video-embed">
+                            <video controls id="class-video" poster="">
+                                <source src="" type="video/mp4">
+                                Tu navegador no soporta el tag de video.
+                            </video>
+                        </div>
+
+                        <div class="video-info-stats">
+                            <div class="info-details">
+                                <h2 id="class-subtitle">Cargando...</h2>
+                                <p class="course-info" id="course-info">Cargando información del curso...</p>
+                                <span class="professor" id="professor">Cargando profesor...</span>
+                            </div>
+                            <div class="stats-footer">
+                                <span class="likes" id="likes">❤️ 0</span>
+                            </div>
+                        </div>
+
+                        <div class="class-description" id="class-description">
+                            <h3>🧩 Descripción de la Clase</h3>
+                            <p>Cargando descripción...</p>
+                        </div>
+                    </div>
+                    
+                    <!-- COMENTARIOS -->
+                    <div class="discussion-panel">
+                        <h3>💬 Comentarios y Discusión</h3>
+                        
+                        <div class="comment-form">
+                            <textarea id="comentario-textarea" placeholder="Escribe tu comentario o pregunta aquí..."></textarea>
+                            <button id="btn-publicar-comentario" class="primary-button">Publicar Comentario</button>
+                        </div>
+
+                        <div id="lista-comentarios" class="comment-list">
+                            <div class="existing-comment">
+                                <span class="user-name">Julio Sandoval</span>
+                                <p>Excelente clase, me encanta cómo explican los conceptos de forma tan clara 🔥.</p>
+                            </div>
+                            <div class="existing-comment">
+                                <span class="user-name">Edwin Dominguez</span>
+                                <p>¡Muy útil! La información presentada es muy práctica 💻.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- TEMARIO -->
+                <div class="comments-sidebar">
+                    <div class="sidebar-content">
+                        <h3 class="temario-title-header">📘 Temario del Curso</h3>
+                        <div id="temario-content">
+                            <p>Cargando temario...</p>
+                        </div>
+
+                        <div class="back-btn">
+                            <a href="ruta.html" class="return-button">
+                                <span class="return-icon">←</span>
+                                <span class="return-text">Volver a Rutas</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Cargar los datos de las clases -->
+    <script src="clases-data.js"></script>
+    
+    <!-- Script para cargar el contenido dinámicamente -->
+    <script>
+        // Función para obtener el parámetro de la URL
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            var results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        }
+
+        // Cargar los datos de la clase cuando la página esté lista
+        document.addEventListener('DOMContentLoaded', function() {
+            // Obtener el ID de la clase desde la URL
+            var claseId = getUrlParameter('id');
+            
+            // Si no hay ID, redirigir a la página de clases
+            if (!claseId || !clasesData[claseId]) {
+                window.location.href = 'clases.html';
+                return;
+            }
+
+            // Obtener los datos de la clase
+            var clase = clasesData[claseId];
+
+            // Actualizar el título de la página
+            document.title = clase.titulo + ' | Safari School';
+
+            // Actualizar el contenido de la página
+            document.getElementById('lesson-title-top').textContent = clase.titulo;
+            document.getElementById('class-subtitle').textContent = clase.subtitulo;
+            document.getElementById('course-info').textContent = '📅 Publicado: Octubre 2025 · 🧠 Curso: ' + clase.curso;
+            document.getElementById('professor').textContent = '👨‍🏫 Profesor: ' + clase.profesor;
+            document.getElementById('likes').textContent = '❤️ ' + clase.likes;
+
+            // Función para formatear duración de segundos a MM:SS
+            function formatDuration(seconds) {
+                if (!seconds || isNaN(seconds)) return '00:00';
+                var mins = Math.floor(seconds / 60);
+                var secs = Math.floor(seconds % 60);
+                return (mins < 10 ? '0' : '') + mins + ':' + (secs < 10 ? '0' : '') + secs;
+            }
+
+            // Función para encontrar el ID de una clase por cursoId y número
+            function encontrarClaseIdPorNumero(cursoId, numeroClase) {
+                // Buscar la clase cuyo título contenga "Clase X" donde X es el número
+                var patronBusqueda = new RegExp('Clase\\s+' + numeroClase + '\\s*-', 'i');
+                
+                for (var id in clasesData) {
+                    var c = clasesData[id];
+                    // Verificar que sea del mismo curso
+                    if (c.cursoId === cursoId) {
+                        // Buscar en el título si coincide con el número de clase
+                        if (c.titulo && patronBusqueda.test(c.titulo)) {
+                            return id;
+                        }
+                    }
+                }
+                return null;
+            }
+
+            // Función para renderizar el temario
+            function renderizarTemario() {
+                var temarioContent = document.getElementById('temario-content');
+                if (!temarioContent) return;
+                
+                var temarioHTML = '';
+                
+                if (!clase.temario || !clase.temario.secciones) {
+                    temarioHTML = '<p style="color: #8b949e;">No hay temario disponible para este curso.</p>';
+                    temarioContent.innerHTML = temarioHTML;
+                    return;
+                }
+                
+                clase.temario.secciones.forEach(function(seccion) {
+                    temarioHTML += '<h4>' + seccion.titulo + '</h4>';
+                    temarioHTML += '<ul class="lesson-list">';
+                    
+                    seccion.clases.forEach(function(claseItem) {
+                        var claseClass = claseItem.activa ? 'active-lesson' : '';
+                        var claseIdEncontrada = encontrarClaseIdPorNumero(clase.cursoId, claseItem.numero);
+                        
+                        // Si encontramos la clase, hacer el item clickeable
+                        if (claseIdEncontrada) {
+                            temarioHTML += '<li class="' + claseClass + '" style="cursor: pointer;" onclick="window.location.href=\'clase.html?id=' + claseIdEncontrada + '\'">';
+                        } else {
+                            temarioHTML += '<li class="' + claseClass + '">';
+                        }
+                        
+                        temarioHTML += '<div class="lesson-item-content">';
+                        temarioHTML += '<div class="lesson-item-title">';
+                        temarioHTML += '<span class="lesson-item-number">' + claseItem.numero + '</span>';
+                        temarioHTML += claseItem.titulo;
+                        temarioHTML += '</div>';
+                        temarioHTML += '</div>';
+                        temarioHTML += '<span class="time">' + (claseItem.tiempo || '00:00') + '</span>';
+                        temarioHTML += '</li>';
+                    });
+                    
+                    temarioHTML += '</ul>';
+                });
+                
+                temarioContent.innerHTML = temarioHTML;
+            }
+
+            // Actualizar el video
+            var videoElement = document.getElementById('class-video');
+            var sourceElement = videoElement.querySelector('source');
+            sourceElement.src = clase.video;
+            videoElement.poster = clase.poster;
+            
+            // Función para actualizar el temario con la duración real del video
+            function actualizarTemarioConDuracionReal() {
+                var duracionReal = videoElement.duration;
+                var tiempoFormateado = formatDuration(duracionReal);
+                
+                // Actualizar el tiempo en el objeto de la clase actual
+                if (clase.temario && clase.temario.secciones) {
+                    clase.temario.secciones.forEach(function(seccion) {
+                        seccion.clases.forEach(function(claseItem) {
+                            if (claseItem.activa) {
+                                claseItem.tiempo = tiempoFormateado;
+                            }
+                        });
+                    });
+                }
+                
+                // Re-renderizar el temario
+                renderizarTemario();
+            }
+            
+            // Cuando el video cargue sus metadatos, actualizar la duración
+            videoElement.addEventListener('loadedmetadata', function() {
+                actualizarTemarioConDuracionReal();
+            });
+            
+            videoElement.load();
+
+            // Actualizar la descripción
+            var descripcionDiv = document.getElementById('class-description');
+            var descripcionHTML = '<h3>Descripción de la Clase</h3>';
+            clase.descripcion.forEach(function(parrafo) {
+                descripcionHTML += '<p>' + parrafo + '</p>';
+            });
+            descripcionDiv.innerHTML = descripcionHTML;
+
+            // Renderizar el temario inicialmente
+            renderizarTemario();
+
+ // FUNCIONALIDAD DE COMENTARIOS
+            
+            // Función para obtener el nombre de usuario del localStorage
+            function obtenerNombreUsuario() {
+                try {
+                    const usuarioActual = localStorage.getItem('usuarioActual');
+                    if (usuarioActual) {
+                        const usuario = JSON.parse(usuarioActual);
+                        return usuario.nombre_usuario || 'Usuario Anónimo';
+                    }
+                } catch (error) {
+                    console.error('Error al obtener el usuario:', error);
+                }
+                return 'Usuario Anónimo';
+            }
+
+            // Función para publicar un comentario
+            function publicarComentario() {
+                const textarea = document.getElementById('comentario-textarea');
+                const textoComentario = textarea.value.trim();
+                
+                // Validar que haya texto
+                if (!textoComentario) {
+                    alert('Por favor, escribe un comentario antes de publicar.');
+                    return;
+                }
+
+                // Obtener el nombre de usuario
+                const nombreUsuario = obtenerNombreUsuario();
+                
+                // Obtener el contenedor de comentarios
+                const listaComentarios = document.getElementById('lista-comentarios');
+                
+                // Crear el nuevo elemento de comentario
+                const nuevoComentario = document.createElement('div');
+                nuevoComentario.className = 'existing-comment';
+                
+                // Crear el HTML del comentario
+                nuevoComentario.innerHTML = `
+                    <span class="user-name">${nombreUsuario}</span>
+                    <p>${textoComentario}</p>
+                `;
+                
+                // Agregar el comentario al inicio de la lista (arriba de los comentarios existentes)
+                listaComentarios.insertBefore(nuevoComentario, listaComentarios.firstChild);
+                
+                // Limpiar el textarea
+                textarea.value = '';
+                
+                // Mostrar mensaje de confirmación (opcional)
+                console.log('Comentario publicado exitosamente');
+            }
+
+            // Agregar el evento al botón de publicar comentario
+            const btnPublicar = document.getElementById('btn-publicar-comentario');
+            if (btnPublicar) {
+                btnPublicar.addEventListener('click', publicarComentario);
+            }
+
+            // Permitir publicar con Enter (Ctrl+Enter o Cmd+Enter)
+            const textarea = document.getElementById('comentario-textarea');
+            if (textarea) {
+                textarea.addEventListener('keydown', function(event) {
+                    // Ctrl+Enter o Cmd+Enter para publicar
+                    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+                        event.preventDefault();
+                        publicarComentario();
+                    }
+                });
+            }
+
+        });
+    </script>
+</body>
+</html>
+

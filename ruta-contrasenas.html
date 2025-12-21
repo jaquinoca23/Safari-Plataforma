@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Safari School - Gestión de Contraseñas y Accesos</title>
+    <link rel="icon" type="image/png" href="Imagenes/logozafari.png">
+    <link rel="stylesheet" href="ruta.css" />
+  </head>
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <h2>Panel</h2>
+        <ul>
+          <li><a href="home.html">Inicio</a></li>
+          <li><a href="ruta.html" id="sidebar-link-ciberseguridad" data-curso="ciberseguridad">Fundamentos de Ciberseguridad</a></li>
+          <li><a href="ruta-redes.html" id="sidebar-link-redes" data-curso="redes">Seguridad en Redes</a></li>
+          <li><a href="ruta-contrasenas.html" class="active" id="sidebar-link-contrasenas" data-curso="contrasenas">Gestión de Contraseñas y Accesos</a></li>
+          <li><a href="ruta-bd.html" id="sidebar-link-bd" data-curso="bd">Base de Datos</a></li>
+          <li><a href="ruta-ingenieria-web.html" id="sidebar-link-web" data-curso="web">Desarrollo Web</a></li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <header class="top-header">
+          <div class="header-title">
+            <h1>Gestión de Contraseñas y Accesos</h1>
+            <p>
+              Aprende a crear y gestionar contraseñas seguras, proteger tus accesos y utilizar herramientas de autenticación avanzada.
+            </p>
+          </div>
+        </header>
+
+        <section class="nivel">
+          <h2>Clases</h2>
+          <div class="cursos">
+            <div class="tarjeta_clase">
+              <h3>Clase 1 - Importancia de las Contraseñas Seguras</h3>
+              <p>
+                Comprende por qué las contraseñas seguras son fundamentales para proteger tu información personal y digital.
+              </p>
+              <button class="boton_entrar" onclick="window.location.href='clase.html?id=11'">Ver clase</button>
+            </div>
+            <div class="tarjeta_clase">
+              <h3>Clase 2 - Cómo Crear Contraseñas Fuertes</h3>
+              <p>
+                Aprende técnicas y estrategias para crear contraseñas robustas y difíciles de descifrar.
+              </p>
+              <button class="boton_entrar" onclick="window.location.href='clase.html?id=12'">Ver clase</button>
+            </div>
+            <div class="tarjeta_clase">
+              <h3>Clase 3 - Gestores de Contraseñas</h3>
+              <p>
+                Descubre cómo utilizar gestores de contraseñas para almacenar y gestionar tus credenciales de forma segura.
+              </p>
+              <button class="boton_entrar" onclick="window.location.href='clase.html?id=13'">Ver clase</button>
+            </div>
+            <div class="tarjeta_clase">
+              <h3>Clase 4 - Seguridad en el Acceso a Servicios y Dispositivos</h3>
+              <p>
+                Aprende a proteger el acceso a tus servicios en línea y dispositivos personales de manera efectiva.
+              </p>
+              <button class="boton_entrar" onclick="window.location.href='clase.html?id=14'">Ver clase</button>
+            </div>
+            <div class="tarjeta_clase">
+              <h3>Clase 5 - Autenticación en Dos Pasos</h3>
+              <p>
+                Explora los métodos de autenticación en dos pasos y cómo implementarlos para mayor seguridad.
+              </p>
+              <button class="boton_entrar" onclick="window.location.href='clase.html?id=15'">Ver clase</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="nivel examen">
+          <h2>Examen Final de la Ruta</h2>
+          <div class="examen-box">
+            <p>
+              Demuestra todo lo que has aprendido en la ruta de
+              <strong>Gestión de Contraseñas y Accesos</strong> completando este examen final. Al
+              aprobarlo, obtendrás tu certificado oficial.
+            </p>
+            <button class="exam-btn" onclick="window.location.href='examen-contrasenas.html'">Iniciar Examen</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="ruta-sidebar.js"></script>
+  </body>
+</html>
+

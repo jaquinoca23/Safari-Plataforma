@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Final - Base de Datos</title>
+    <link rel="icon" type="image/png" href="Imagenes/logozafari.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="index_examen.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container my-5">
+        <header class="text-center mb-5">
+            <h1 class="display-4 text-primary">🗄️ Examen Final de Base de Datos</h1>
+            <p class="lead">Responde las siguientes 10 preguntas. Cada pregunta vale 2 puntos (Total: 20 puntos). ¡Mucha suerte!</p>
+            <hr>
+        </header>
+        
+        <div id="results"></div>
+
+        <form id="quizForm">
+            <!-- Campo para el nombre del estudiante -->
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <label for="nombreEstudiante" class="form-label fw-bold">👤 Nombre completo para el certificado:</label>
+                    <input type="text" class="form-control" id="nombreEstudiante" placeholder="Ingresa tu nombre completo" required>
+                    <small class="form-text text-muted">Este nombre aparecerá en tu certificado si apruebas el examen.</small>
+                </div>
+            </div>
+            <!-- Pregunta 1 -->
+            <div class="card mb-4 shadow-sm quiz-question">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">1. ¿Qué es una **base de datos relacional**?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question1" id="q1_optA" value="A" required>
+                        <label class="form-check-label" for="q1_optA">A. Una base de datos que solo almacena archivos de texto.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question1" id="q1_optB" value="B">
+                        <label class="form-check-label" for="q1_optB">B. Una base de datos que organiza los datos en tablas relacionadas entre sí mediante claves primarias y foráneas.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question1" id="q1_optC" value="C">
+                        <label class="form-check-label" for="q1_optC">C. Una base de datos que no requiere conexión a internet.</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="question1" id="q1_optD" value="D">
+                        <label class="form-check-label" for="q1_optD">D. Una base de datos que solo puede almacenar números.</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pregunta 2 -->
+            <div class="card mb-4 shadow-sm quiz-question">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">2. ¿Qué significa **SQL** y cuál es su propósito principal?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question2" id="q2_optA" value="A" required>
+                        <label class="form-check-label" for="q2_optA">A. Simple Query Language - Un lenguaje para crear páginas web.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question2" id="q2_optB" value="B">
+                        <label class="form-check-label" for="q2_optB">B. Structured Query Language - Un lenguaje estándar para consultar y manipular datos en bases de datos relacionales.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question2" id="q2_optC" value="C">
+                        <label class="form-check-label" for="q2_optC">C. Secure Quick Login - Un sistema de autenticación.</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="question2" id="q2_optD" value="D">
+                        <label class="form-check-label" for="q2_optD">D. Storage Query List - Una lista de consultas almacenadas.</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pregunta 3 -->
+            <div class="card mb-4 shadow-sm quiz-question">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">3. ¿Qué es una **clave primaria (Primary Key)** en una tabla de base de datos?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question3" id="q3_optA" value="A" required>
+                        <label class="form-check-label" for="q3_optA">A. Una columna que contiene solo contraseñas.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question3" id="q3_optB" value="B">
+                        <label class="form-check-label" for="q3_optB">B. Un campo o conjunto de campos que identifica de forma única cada registro en una tabla.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question3" id="q3_optC" value="C">
+                        <label class="form-check-label" for="q3_optC">C. Una columna que puede tener valores duplicados.</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="question3" id="q3_optD" value="D">
+                        <label class="form-check-label" for="q3_optD">D. Una clave que solo se usa para cifrar datos.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 4 -->
+            <div class="card mb-4 shadow-sm quiz-question">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">4. ¿Qué comando SQL se utiliza para **consultar datos** de una tabla?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question4" id="q4_optA" value="A" required>
+                        <label class="form-check-label" for="q4_optA">A. INSERT</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question4" id="q4_optB" value="B">
+                        <label class="form-check-label" for="q4_optB">B. SELECT</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question4" id="q4_optC" value="C">
+                        <label class="form-check-label" for="q4_optC">C. DELETE</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="question4" id="q4_optD" value="D">
+                        <label class="form-check-label" for="q4_optD">D. UPDATE</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 5 -->
+            <div class="card mb-4 shadow-sm quiz-question">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">5. ¿Qué es un **JOIN** en SQL?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question5" id="q5_optA" value="A" required>
+                        <label class="form-check-label" for="q5_optA">A. Un comando para unir dos bases de datos completas.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question5" id="q5_optB" value="B">
+                        <label class="form-check-label" for="q5_optB">B. Una operación que combina filas de dos o más tablas basándose en una relación entre columnas.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question5" id="q5_optC" value="C">
+                        <label class="form-check-label" for="q5_optC">C. Un método para agregar nuevas columnas a una tabla.</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="question5" id="q5_optD" value="D">
+                        <label class="form-check-label" for="q5_optD">D. Un comando para eliminar tablas.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 6 -->
+            <div class="card mb-4 shadow-sm quiz-question">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">6. ¿Qué es la **normalización** en el diseño de bases de datos?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question6" id="q6_optA" value="A" required>
+                        <label class="form-check-label" for="q6_optA">A. El proceso de hacer que una base de datos funcione más lento.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question6" id="q6_optB" value="B">
+                        <label class="form-check-label" for="q6_optB">B. El proceso de organizar los datos en tablas para reducir la redundancia y mejorar la integridad de los datos.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question6" id="q6_optC" value="C">
+                        <label class="form-check-label" for="q6_optC">C. El proceso de copiar datos entre bases de datos.</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="question6" id="q6_optD" value="D">
+                        <label class="form-check-label" for="q6_optD">D. El proceso de eliminar todas las relaciones entre tablas.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 7 -->
+            <div class="card mb-4 shadow-sm quiz-question">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">7. ¿Qué es una **vista (VIEW)** en SQL?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question7" id="q7_optA" value="A" required>
+                        <label class="form-check-label" for="q7_optA">A. Una tabla física que almacena datos permanentemente.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question7" id="q7_optB" value="B">
+                        <label class="form-check-label" for="q7_optB">B. Una tabla virtual basada en el resultado de una consulta SQL que simplifica consultas complejas y proporciona un nivel de seguridad.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question7" id="q7_optC" value="C">
+                        <label class="form-check-label" for="q7_optC">C. Un tipo de índice que mejora el rendimiento.</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="question7" id="q7_optD" value="D">
+                        <label class="form-check-label" for="q7_optD">D. Un método para hacer backup de datos.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 8 -->
+            <div class="card mb-4 shadow-sm quiz-question">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">8. ¿Qué es un **índice** en una base de datos y para qué se utiliza?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question8" id="q8_optA" value="A" required>
+                        <label class="form-check-label" for="q8_optA">A. Una lista de todos los usuarios de la base de datos.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question8" id="q8_optB" value="B">
+                        <label class="form-check-label" for="q8_optB">B. Una estructura de datos que mejora la velocidad de las operaciones de consulta al proporcionar acceso rápido a las filas en una tabla.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question8" id="q8_optC" value="C">
+                        <label class="form-check-label" for="q8_optC">C. Un método para cifrar los datos de una tabla.</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="question8" id="q8_optD" value="D">
+                        <label class="form-check-label" for="q8_optD">D. Una copia de seguridad automática de los datos.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 9 -->
+            <div class="card mb-4 shadow-sm quiz-question">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">9. ¿Qué es una **clave foránea (Foreign Key)**?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question9" id="q9_optA" value="A" required>
+                        <label class="form-check-label" for="q9_optA">A. Una clave que permite acceso ilimitado a todas las tablas.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question9" id="q9_optB" value="B">
+                        <label class="form-check-label" for="q9_optB">B. Un campo que hace referencia a la clave primaria de otra tabla, estableciendo una relación entre ambas tablas.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question9" id="q9_optC" value="C">
+                        <label class="form-check-label" for="q9_optC">C. Una clave que se usa solo para cifrar datos sensibles.</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="question9" id="q9_optD" value="D">
+                        <label class="form-check-label" for="q9_optD">D. Una clave que permite duplicar registros en una tabla.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 10 -->
+            <div class="card mb-4 shadow-sm quiz-question">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">10. ¿Cuál es una **buena práctica de seguridad** para proteger una base de datos?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question10" id="q10_optA" value="A" required>
+                        <label class="form-check-label" for="q10_optA">A. Usar la contraseña "admin" para todas las cuentas.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question10" id="q10_optB" value="B">
+                        <label class="form-check-label" for="q10_optB">B. Implementar autenticación de usuarios, realizar backups regulares, usar consultas parametrizadas para prevenir inyección SQL y limitar permisos de acceso.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="question10" id="q10_optC" value="C">
+                        <label class="form-check-label" for="q10_optC">C. Permitir acceso sin restricciones a todos los usuarios.</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="question10" id="q10_optD" value="D">
+                        <label class="form-check-label" for="q10_optD">D. Nunca hacer backups para ahorrar espacio.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="d-grid gap-2 my-5">
+                <button type="submit" class="btn btn-success btn-lg">Enviar Examen</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="certificado.js"></script>
+    <script src="quiz-bd.js"></script>
+</body>
+</html>
+
