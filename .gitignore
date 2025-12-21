@@ -3,8 +3,6 @@ node_modules/
 package-lock.json
 
 # Environment variables
-.env
-.env.local
 
 # Logs
 *.log
@@ -23,3 +21,4 @@ dist/
 build/
 
 
+config.bat
